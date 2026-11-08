@@ -47,6 +47,24 @@ class Solution:
                 return i
         return -1
 
+    # 1882. Process Tasks Using Servers
+    def assignTasks(self, servers: list[int], tasks: list[int]) -> list[int]:
+        avail = [(w, i) for i, w in enumerate(servers)]
+        heapq.heapify(avail)
+        wait, ans, cur = [], [], 0
+
+        for j, t in enumerate(tasks):
+            cur = max(cur, j)
+            if not avail:
+                cur = max(cur, wait[0][0])
+            while wait and wait[0][0] <= cur:
+                _, w, i = heapq.heappop(wait)
+                heapq.heappush(avail, (w, i))
+            w, i = heapq.heappop(avail)
+            ans.append(i)
+            heapq.heappush(wait, (cur + t, w, i))
+        return ans
+
 
 def test_solution():
     s = Solution()
