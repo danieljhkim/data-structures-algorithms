@@ -183,6 +183,24 @@ class Solution:
         backtrack(nums, 0)
         return ans
 
+    # 46. Permutations
+    def permute(self, nums: List[int]) -> List[List[int]]:
+        N = len(nums)
+        ans, dq = [], deque(nums)
+
+        def backtrack(dq, cur):
+            if len(cur) == N:
+                ans.append(list(cur))
+                return
+            n = len(dq)
+            for _ in range(n):
+                cur.append(dq.pop())
+                backtrack(dq, cur)
+                dq.appendleft(cur.pop())
+
+        backtrack(dq, [])
+        return ans
+
     # 88. Merge Sorted Array
     def merge_2(self, nums1: List[int], m: int, nums2: List[int], n: int) -> None:
         dq = deque()
@@ -279,10 +297,29 @@ class Solution:
 
         return max(dp[0])
 
+    # 75. Sort Colors
+    def sortColors(self, nums: List[int]) -> None:  # dfs, just for fun
+        N = len(nums)
+
+        def dfs(idx, left, right):
+            if idx == N:
+                return N - 1
+            n = nums[idx]
+            nums[idx] = 1
+            if n == 0:
+                nums[left] = 0
+                left += 1
+            r = dfs(idx + 1, left, right)
+            if n == 2:
+                nums[r] = 2
+                r -= 1
+            return r
+
+        dfs(0, 0, N - 1)
+
 
 def test_solution():
     s = Solution()
-    s.rob([1, 2, 3, 1])
 
 
 if __name__ == "__main__":
